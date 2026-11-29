@@ -48,6 +48,13 @@ Live endpoint: `http://144.31.34.156:2402`. The gateway is served by the
 in UFW. There is no separate Bot API process: the gateway shares the MTProto
 server data source and keeps no independent bot state.
 
+The standalone Go service in the `zevogram-bot-api` repository
+(`cmd/zevogram-bot-api`) listens on `ZEVO_BOT_API_LISTEN` (default `:2403`) and
+forwards calls to `ZEVO_BOT_API_UPSTREAM` (default `http://127.0.0.1:2402`). It
+implements the full method registry; unknown methods and `answerShippingQuery`
+are rejected with `501 METHOD_NOT_FOUND` before proxying. `GET /healthz`
+returns `{"ok":true,"service":"zevogram-bot-api"}`.
+
 ```bash
 curl -s http://144.31.34.156:2402/bot<BOT_ID>:<BOT_SECRET>/getMe
 ```
