@@ -155,8 +155,8 @@ Markers the gateway can return directly:
 
 ## Method summary
 
-46 methods plus one file route are implemented; `answerShippingQuery` is
-dispatchable but intentionally returns HTTP 501.
+47 methods plus one file route are implemented; `answerShippingQuery` is
+dispatchable but intentionally returns HTTP 501 `METHOD_NOT_FOUND`.
 
 | Group | Methods |
 |---|---|
